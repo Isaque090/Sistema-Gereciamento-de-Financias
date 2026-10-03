@@ -1,0 +1,14 @@
+Requisitos:
+
+Funcionais:
+
+Funcionalidades->
+login; 
+
+Banco de dados->Tabela e modelagem do Banco
+
+
+
+não Funcionais:
+Desing  UX/UI;
+
