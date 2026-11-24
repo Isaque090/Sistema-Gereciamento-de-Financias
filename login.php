@@ -7,7 +7,7 @@ if(isset($_POST['entrar'])){
 $email=$_POST['email'];
 
 $senha=$_POST['senha'];
-$url = "http://localhost/financas/api/index.php?tipo=login&email=". urlencode($email)."&senha=".urlencode($senha);
+$url = "https://api-41z2.onrender.com/index.php?tipo=login&email=". urlencode($email)."&senha=".urlencode($senha);
 
 $resposta = file_get_contents($url);
 

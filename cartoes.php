@@ -14,7 +14,7 @@ if (isset($_POST['editar_cartao'])) {
 
     if ($id != null) {
 
-        $url = "http://localhost/financas/api/index.php?tipo=editar_cartao"
+        $url = "https://api-41z2.onrender.com/index.php?tipo=editar_cartao"
             . "&id=" . urlencode($id)
             . "&id_cartao=" . urlencode($idcartao)
             . "&nome=" . urlencode($nome)
@@ -50,7 +50,7 @@ if (isset($_POST['excluir_cartao'])) {
 
     if ($id != null) {
 
-        $url = "http://localhost/financas/api/index.php?tipo=excluir_cartao"
+        $url = "https://api-41z2.onrender.com/index.php?tipo=excluir_cartao"
             . "&id=" . urlencode($id)
             . "&id_cartao=" . urlencode($idcartao);
 
@@ -88,13 +88,18 @@ if (isset($_POST['adicionar_cartao'])) {
 
     if ($id != null) {
 
-        $url = "http://localhost/financas/api/index.php?tipo=adicionar_cartao" . "&id=" . urlencode($id) . "&nome=" . urlencode($nome) . "&bandeira=" . urlencode($bandeira) . "&final=" . urlencode($final) . "&vl_limite=" . urlencode($limite) . "&dia_fechamento=" . urlencode($fechamento) . "&dia_vencimento=" . urlencode($vencimento);
+        $url = "https://api-41z2.onrender.com/index.php?tipo=adicionar_cartao" . "&id=" . urlencode($id) . "&nome=" . urlencode($nome) . "&bandeira=" . urlencode($bandeira) . "&final=" . urlencode($final) . "&vl_limite=" . urlencode($limite) . "&dia_fechamento=" . urlencode($fechamento) . "&dia_vencimento=" . urlencode($vencimento);
 
         $resposta = file_get_contents($url);
 
 
     }
+
 }
+$tema = $_COOKIE['tema'] ?? 'claro';
+
+ $pasta = $tema == 'escuro' ? 'escura' : 'clara';
+
 ?>
 
 <!DOCTYPE html>
@@ -111,7 +116,9 @@ if (isset($_POST['adicionar_cartao'])) {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
         rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="css/dashboard.css" rel="stylesheet" />
+  
+<link href="css/<?= $pasta ?>/dashboard.css" rel="stylesheet" />
+
 </head>
 
 <body>
@@ -213,7 +220,7 @@ if (isset($_POST['adicionar_cartao'])) {
                     Cartões
                 </span>
             </a>
-            <a class="nav-link mt-4" href="login.php">
+            <a class="nav-link mt-4" href="inc/sair.php">
                 <svg aria-hidden="true" class="icone-linha" fill="none" stroke="currentColor" stroke-linecap="round"
                     stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
                     <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M9 12h9">
@@ -307,7 +314,7 @@ if (isset($_POST['adicionar_cartao'])) {
                 </span>
             </a>
         </nav>
-        <a class="sair" href="login.php">
+        <a class="sair" href="inc/sair.php">
             <svg aria-hidden="true" class="icone-linha" fill="none" stroke="currentColor" stroke-linecap="round"
                 stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
                 <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M9 12h9">
@@ -317,55 +324,12 @@ if (isset($_POST['adicionar_cartao'])) {
         </a>
     </aside>
     <div class="area-principal">
-        <header class="topo-pagina">
-            <div>
-                <h1>
-                    Cartões
-                </h1>
-                <p>
-                    Gerencie seus cartões e limites
-                </p>
-            </div>
-            <div class="dropdown">
-                <button aria-expanded="false" class="botao-perfil dropdown-toggle" data-bs-toggle="dropdown"
-                    type="button">
-                    <span class="avatar">
-                        U
-                    </span>
-                    Minha conta
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end">
-                    <li>
-                        <h2 class="dropdown-header">
-                            Nome do usuário
-                        </h2>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="perfil.php">
-                            Perfil
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="editar-perfil.php">
-                            Editar perfil
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="aparencia.php">
-                            Aparência
-                        </a>
-                    </li>
-                    <li>
-                        <hr class="dropdown-divider" />
-                    </li>
-                    <li>
-                        <a class="dropdown-item text-danger" href="login.php">
-                            Sair
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </header>
+      <?php
+$titulo = "Cartões";
+$subtitulo = "Gerencie seus cartões e limites";
+
+include_once('inc/navbar.php');
+?>
         <main class="conteudo-principal">
             <div class="acoes-pagina">
                 <span>
@@ -383,7 +347,7 @@ if (isset($_POST['adicionar_cartao'])) {
 
             if ($id != null) {
 
-                $url = "http://localhost/financas/api/index.php?tipo=cartoes&id=" . urlencode($id);
+                $url = "https://api-41z2.onrender.com/index.php?tipo=cartoes&id=" . urlencode($id);
 
 
                 $resposta = file_get_contents($url);

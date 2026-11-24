@@ -12,7 +12,7 @@ $despesas = 0;
 if ($id != null) {
 
 
-    $url = "http://localhost/financas/api/index.php?tipo=saldo&id=" . urlencode($id);
+    $url = "https://api-41z2.onrender.com/index.php?tipo=saldo&id=" . urlencode($id);
 
     $resposta = @file_get_contents($url);
 
@@ -26,7 +26,7 @@ if ($id != null) {
     }
 
 
-    $url = "http://localhost/financas/api/index.php?tipo=resumo_mensal&id=" . urlencode($id);
+    $url = "https://api-41z2.onrender.com/index.php?tipo=resumo_mensal&id=" . urlencode($id);
 
     $resposta = @file_get_contents($url);
 
@@ -44,7 +44,7 @@ if ($id != null) {
     $categorias = [];
 
 
-    $url = "http://localhost/financas/api/index.php?tipo=grafico_mensal&id=" . urlencode($id);
+    $url = "https://api-41z2.onrender.com/index.php?tipo=grafico_mensal&id=" . urlencode($id);
 
     $resposta = @file_get_contents($url);
 
@@ -56,7 +56,7 @@ if ($id != null) {
             $grafico = $dados['grafico'] ?? [];
         }
     }
-    $url = "http://localhost/financas/api/index.php?tipo=despesa_categoria&id=" . urlencode($id);
+    $url = "https://api-41z2.onrender.com/index.php?tipo=despesa_categoria&id=" . urlencode($id);
 
     $resposta = @file_get_contents($url);
 
@@ -77,7 +77,7 @@ if ($id != null) {
     $ultimasTransacoes = [];
 
 
-    $url = "http://localhost/financas/api/index.php?tipo=alertas&id=" . urlencode($id);
+    $url = "https://api-41z2.onrender.com/index.php?tipo=alertas&id=" . urlencode($id);
 
     $resposta = @file_get_contents($url);
 
@@ -90,7 +90,7 @@ if ($id != null) {
         }
     }
 
-    $url = "http://localhost/financas/api/index.php?tipo=proxima_conta&id=" . urlencode($id);
+    $url = "https://api-41z2.onrender.com/index.php?tipo=proxima_conta&id=" . urlencode($id);
 
     $resposta = @file_get_contents($url);
 
@@ -103,7 +103,7 @@ if ($id != null) {
         }
     }
 
-    $url = "http://localhost/financas/api/index.php?tipo=ultima_transacao&id=" . urlencode($id);
+    $url = "https://api-41z2.onrender.com/index.php?tipo=ultima_transacao&id=" . urlencode($id);
 
     $resposta = @file_get_contents($url);
 
@@ -169,7 +169,9 @@ $cores = [
 $circunferencia = 2 * pi() * 74;
 $deslocamento = 0;
 
+$tema = $_COOKIE['tema'] ?? 'claro';
 
+$pasta = $tema == 'escuro' ? 'escura' : 'clara';
 
 ?>
 
@@ -187,7 +189,8 @@ $deslocamento = 0;
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
         rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="css/dashboard.css" rel="stylesheet" />
+    <link href="css/<?= $pasta ?>/dashboard.css" rel="stylesheet" />
+
 </head>
 
 <body>
@@ -289,7 +292,7 @@ $deslocamento = 0;
                     Cartões
                 </span>
             </a>
-            <a class="nav-link mt-4" href="login.php">
+            <a class="nav-link mt-4" href="inc/sair.php">
                 <svg aria-hidden="true" class="icone-linha" fill="none" stroke="currentColor" stroke-linecap="round"
                     stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
                     <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M9 12h9">
@@ -383,7 +386,7 @@ $deslocamento = 0;
                 </span>
             </a>
         </nav>
-        <a class="sair" href="login.php">
+        <a class="sair" href="inc/sair.php">
             <svg aria-hidden="true" class="icone-linha" fill="none" stroke="currentColor" stroke-linecap="round"
                 stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
                 <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M9 12h9">
@@ -393,55 +396,12 @@ $deslocamento = 0;
         </a>
     </aside>
     <div class="area-principal">
-        <header class="topo-pagina">
-            <div>
-                <h1>
-                    Dashboard
-                </h1>
-                <p>
-                    Novembro de 2026
-                </p>
-            </div>
-            <div class="dropdown">
-                <button aria-expanded="false" class="botao-perfil dropdown-toggle" data-bs-toggle="dropdown"
-                    type="button">
-                    <span class="avatar">
-                        U
-                    </span>
-                    Minha conta
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end">
-                    <li>
-                        <h2 class="dropdown-header">
-                            Nome do usuário
-                        </h2>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="perfil.php">
-                            Perfil
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="editar-perfil.php">
-                            Editar perfil
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="aparencia.php">
-                            Aparência
-                        </a>
-                    </li>
-                    <li>
-                        <hr class="dropdown-divider" />
-                    </li>
-                    <li>
-                        <a class="dropdown-item text-danger" href="login.php">
-                            Sair
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </header>
+        <?php
+        $titulo = "Dashboard";
+        $subtitulo = "Novembro de 2026";
+
+        include_once('inc/navbar.php');
+        ?>
         <main class="conteudo-principal">
             <div class="acoes-pagina">
                 <span>

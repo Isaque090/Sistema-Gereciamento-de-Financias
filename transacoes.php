@@ -8,7 +8,7 @@ $cartoes = [];
 
 if ($id != null) {
 
-    $url = "http://localhost/financas/api/index.php?tipo=cartoes&id=" . urlencode($id);
+    $url = "https://api-41z2.onrender.com/index.php?tipo=cartoes&id=" . urlencode($id);
 
     $resposta = @file_get_contents($url);
 
@@ -33,7 +33,7 @@ $despesas = 0;
 if ($id != null) {
 
 
-    $url = "http://localhost/financas/api/index.php?tipo=saldo&id=" . urlencode($id);
+    $url = "https://api-41z2.onrender.com/index.php?tipo=saldo&id=" . urlencode($id);
 
     $resposta = @file_get_contents($url);
 
@@ -47,7 +47,7 @@ if ($id != null) {
     }
 
 
-    $url = "http://localhost/financas/api/index.php?tipo=resumo_mensal&id=" . urlencode($id);
+    $url = "https://api-41z2.onrender.com/index.php?tipo=resumo_mensal&id=" . urlencode($id);
 
     $resposta = @file_get_contents($url);
 
@@ -73,7 +73,7 @@ if (isset($_POST['editar_transacao'])) {
     $formaPagamento = $_POST['forma-pagamento'] ?? "dinheiro";
     $idcartao = $_POST['id_cartao'] ?? "";
 
-    $url = "http://localhost/financas/api/index.php?tipo=editar_transacao"
+    $url = "https://api-41z2.onrender.com/index.php?tipo=editar_transacao"
         . "&id=" . urlencode($id)
         . "&id_transacao=" . urlencode($idtransacao)
         . "&tipo_transacao=" . urlencode($tipo)
@@ -106,7 +106,7 @@ if (isset($_POST['excluir_transacao'])) {
 
     $idtransacao = $_POST['id_transacao'] ?? "";
 
-    $url = "http://localhost/financas/api/index.php?tipo=excluir_transacao"
+    $url = "https://api-41z2.onrender.com/index.php?tipo=excluir_transacao"
         . "&id=" . urlencode($id)
         . "&id_transacao=" . urlencode($idtransacao);
 
@@ -134,7 +134,7 @@ $categorias = [];
 
 if ($id != null) {
 
-    $url = "http://localhost/financas/api/index.php?tipo=categoria&id=" . urlencode($id);
+    $url = "https://api-41z2.onrender.com/index.php?tipo=categoria&id=" . urlencode($id);
 
     $resposta = @file_get_contents($url);
 
@@ -157,7 +157,7 @@ if (isset($_POST['adicionar_transacao'])) {
     $formaPagamento = $_POST['forma-pagamento'] ?? "dinheiro";
     $idcartao = $_POST['id_cartao'] ?? "";
 
-    $url = "http://localhost/financas/api/index.php?tipo=adicionar_transacao"
+    $url = "https://api-41z2.onrender.com/index.php?tipo=adicionar_transacao"
         . "&id=" . urlencode($id)
         . "&tipo_transacao=" . urlencode($tipo)
         . "&descricao=" . urlencode($descricao)
@@ -186,6 +186,10 @@ if (isset($_POST['adicionar_transacao'])) {
 
     }
 }
+$tema = $_COOKIE['tema'] ?? 'claro';
+
+ $pasta = $tema == 'escuro' ? 'escura' : 'clara';
+
 
 ?>
 <!DOCTYPE html>
@@ -202,7 +206,8 @@ if (isset($_POST['adicionar_transacao'])) {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
         rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="css/dashboard.css" rel="stylesheet" />
+   <link href="css/<?= $pasta ?>/dashboard.css" rel="stylesheet" />
+
 </head>
 
 <body>
@@ -304,7 +309,7 @@ if (isset($_POST['adicionar_transacao'])) {
                     Cartões
                 </span>
             </a>
-            <a class="nav-link mt-4" href="login.php">
+            <a class="nav-link mt-4" href="inc/sair.php">
                 <svg aria-hidden="true" class="icone-linha" fill="none" stroke="currentColor" stroke-linecap="round"
                     stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
                     <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M9 12h9">
@@ -398,7 +403,7 @@ if (isset($_POST['adicionar_transacao'])) {
                 </span>
             </a>
         </nav>
-        <a class="sair" href="login.php">
+        <a class="sair" href="inc/sair.php">
             <svg aria-hidden="true" class="icone-linha" fill="none" stroke="currentColor" stroke-linecap="round"
                 stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
                 <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M9 12h9">
@@ -408,55 +413,12 @@ if (isset($_POST['adicionar_transacao'])) {
         </a>
     </aside>
     <div class="area-principal">
-        <header class="topo-pagina">
-            <div>
-                <h1>
-                    Transações
-                </h1>
-                <p>
-                    Consulte e organize suas movimentações
-                </p>
-            </div>
-            <div class="dropdown">
-                <button aria-expanded="false" class="botao-perfil dropdown-toggle" data-bs-toggle="dropdown"
-                    type="button">
-                    <span class="avatar">
-                        U
-                    </span>
-                    Minha conta
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end">
-                    <li>
-                        <h2 class="dropdown-header">
-                            Nome do usuário
-                        </h2>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="perfil.php">
-                            Perfil
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="editar-perfil.php">
-                            Editar perfil
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="aparencia.php">
-                            Aparência
-                        </a>
-                    </li>
-                    <li>
-                        <hr class="dropdown-divider" />
-                    </li>
-                    <li>
-                        <a class="dropdown-item text-danger" href="login.php">
-                            Sair
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </header>
+       <?php
+$titulo = "Transações";
+$subtitulo = "Gerencie suas receitas e despesas";
+
+include_once('inc/navbar.php');
+?>
         <main class="conteudo-principal">
             <div class="acoes-pagina">
                 <span>
@@ -575,7 +537,7 @@ if (isset($_POST['adicionar_transacao'])) {
 
                     if ($id != null) {
 
-                        $url = "http://localhost/financas/api/index.php?tipo=transacoes&id=" . urlencode($id);
+                        $url = "https://api-41z2.onrender.com/index.php?tipo=transacoes&id=" . urlencode($id);
 
 
                         $resposta = file_get_contents($url);

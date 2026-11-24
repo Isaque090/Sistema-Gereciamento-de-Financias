@@ -14,7 +14,7 @@ if (isset($_POST['editar_orcamento'])) {
     $mes = $_POST['mes-orcamento'] ?? "";
     $ano = $_POST['ano-orcamento'] ?? "";
 
-    $url = "http://localhost/financas/api/index.php?tipo=editar_orcamento"
+    $url = "https://api-41z2.onrender.com/index.php?tipo=editar_orcamento"
         . "&id=" . urlencode($id)
         . "&id_orcamento=" . urlencode($idorcamento)
         . "&categoria=" . urlencode($categoria)
@@ -48,7 +48,7 @@ if (isset($_POST['excluir_orcamento'])) {
 
     $idorcamento = $_POST['id_orcamento'] ?? "";
 
-    $url = "http://localhost/financas/api/index.php?tipo=excluir_orcamento"
+    $url = "https://api-41z2.onrender.com/index.php?tipo=excluir_orcamento"
         . "&id=" . urlencode($id)
         . "&id_orcamento=" . urlencode($idorcamento);
 
@@ -76,7 +76,7 @@ if (isset($_POST['excluir_orcamento'])) {
 
 if ($id != null) {
 
-    $url = "http://localhost/financas/api/index.php?tipo=categoria&id=" . urlencode($id);
+    $url = "https://api-41z2.onrender.com/index.php?tipo=categoria&id=" . urlencode($id);
 
     $resposta = @file_get_contents($url);
 
@@ -97,7 +97,7 @@ if (isset($_POST['adicionar_orcamento'])) {
     $ano = $_POST['ano-orcamento'] ?? "";
 
 
-    $url = "http://localhost/financas/api/index.php?tipo=adicionar_orcamento"
+    $url = "https://api-41z2.onrender.com/index.php?tipo=adicionar_orcamento"
         . "&id=" . urlencode($id)
         . "&categoria=" . urlencode($categoria)
         . "&limite=" . urlencode($limite)
@@ -116,10 +116,14 @@ if (isset($_POST['adicionar_orcamento'])) {
     }
 }
 
+ $tema = $_COOKIE['tema'] ?? 'claro';
 
-?><!DOCTYPE php>
+ $pasta = $tema == 'escuro' ? 'escura' : 'clara';
+
+ 
+ ?><!DOCTYPE php>
 <php lang="pt-BR">
-
+    
     <head>
         <meta charset="utf-8" />
         <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -129,9 +133,9 @@ if (isset($_POST['adicionar_orcamento'])) {
         <link href="https://fonts.googleapis.com" rel="preconnect" />
         <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
-            rel="stylesheet" />
+        rel="stylesheet" />
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-        <link href="css/dashboard.css" rel="stylesheet" />
+        <link href="css/<?= $pasta ?>/dashboard.css" rel="stylesheet" />
     </head>
 
     <body>
@@ -233,7 +237,7 @@ if (isset($_POST['adicionar_orcamento'])) {
                         Cartões
                     </span>
                 </a>
-                <a class="nav-link mt-4" href="login.php">
+                <a class="nav-link mt-4" href="inc/sair.php">
                     <svg aria-hidden="true" class="icone-linha" fill="none" stroke="currentColor" stroke-linecap="round"
                         stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
                         <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M9 12h9">
@@ -327,7 +331,7 @@ if (isset($_POST['adicionar_orcamento'])) {
                     </span>
                 </a>
             </nav>
-            <a class="sair" href="login.php">
+            <a class="sair" href="inc/sair.php">
                 <svg aria-hidden="true" class="icone-linha" fill="none" stroke="currentColor" stroke-linecap="round"
                     stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
                     <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M9 12h9">
@@ -337,55 +341,12 @@ if (isset($_POST['adicionar_orcamento'])) {
             </a>
         </aside>
         <div class="area-principal">
-            <header class="topo-pagina">
-                <div>
-                    <h1>
-                        Orçamentos
-                    </h1>
-                    <p>
-                        Defina limites e acompanhe seus gastos
-                    </p>
-                </div>
-                <div class="dropdown">
-                    <button aria-expanded="false" class="botao-perfil dropdown-toggle" data-bs-toggle="dropdown"
-                        type="button">
-                        <span class="avatar">
-                            U
-                        </span>
-                        Minha conta
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li>
-                            <h2 class="dropdown-header">
-                                Nome do usuário
-                            </h2>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="perfil.php">
-                                Perfil
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="editar-perfil.php">
-                                Editar perfil
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="aparencia.php">
-                                Aparência
-                            </a>
-                        </li>
-                        <li>
-                            <hr class="dropdown-divider" />
-                        </li>
-                        <li>
-                            <a class="dropdown-item text-danger" href="login.php">
-                                Sair
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </header>
+          <?php
+$titulo = "Orçamentos";
+$subtitulo = "Defina limites e acompanhe seus gastos";
+
+include_once('inc/navbar.php');
+?>
             <main class="conteudo-principal">
                 <div class="acoes-pagina">
                     <span>
@@ -407,7 +368,7 @@ if (isset($_POST['adicionar_orcamento'])) {
 
                 if ($id != null) {
 
-                    $url = "http://localhost/financas/api/index.php?tipo=orcamentos&id=" . urlencode($id);
+                    $url = "https://api-41z2.onrender.com/index.php?tipo=orcamentos&id=" . urlencode($id);
 
                     $resposta = @file_get_contents($url);
 
