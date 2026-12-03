@@ -1,4 +1,3 @@
-/* Estrutura geral */
 * {
     box-sizing: border-box;
 }
@@ -766,7 +765,6 @@ select {
     }
 }
 
-/* Tema escuro */
 body.tema-escuro {
     background: #17211b;
     color: #e6eee8;
