@@ -1,3 +1,7 @@
+CREATE DATABASE financas
+
+USE financas;
+
 CREATE TABLE tb_usuarios (
     cd_usuario INT AUTO_INCREMENT PRIMARY KEY,
     nm_usuario VARCHAR(105) NOT NULL,
